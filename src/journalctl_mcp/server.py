@@ -11,24 +11,39 @@ from typing import Any
 logger = logging.getLogger("journalctl_mcp")
 
 
-def _tool(name: str, description: str, properties: dict[str, Any], required: list[str] | None = None) -> dict[str, Any]:
-    schema: dict[str, Any] = {"type": "object", "properties": properties}
-    if required:
-        schema["required"] = required
-    return {"name": name, "description": description, "inputSchema": schema}
-
-
 TOOLS: list[dict[str, Any]] = [
-    _tool("journalctl_status", "Check journalctl availability and disk usage", {}),
-    _tool(
-        "journalctl_query",
-        "Query systemd logs: query, list_boots, disk_usage",
-        {
-            "action": {"type": "string", "enum": ["query", "list_boots", "disk_usage"]},
-            "params": {"type": "object", "default": {}},
-        },
-        ["action"],
-    ),
+    {
+        "name": "journalctl_status",
+        "description": "Check journalctl availability and disk usage",
+        "inputSchema": {
+            "type": "object",
+            "properties": {}
+        }
+    },
+    {
+        "name": "journalctl_query",
+        "description": "Query systemd logs: query, list_boots, disk_usage",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "query",
+                        "list_boots",
+                        "disk_usage"
+                    ]
+                },
+                "params": {
+                    "type": "object",
+                    "default": {}
+                }
+            },
+            "required": [
+                "action"
+            ]
+        }
+    }
 ]
 
 
