@@ -16,5 +16,10 @@ dependencies = []
 [project.scripts]
 journalctl-mcp = "journalctl_mcp.server:main"
 
+[project.urls]
+Homepage = "https://mcprush.com/yashkumarnavadiya/journalctl-mcp"
+Repository = "https://github.com/YashkumarNavadiya/journalctl-mcp"
+Issues = "https://github.com/YashkumarNavadiya/journalctl-mcp/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
